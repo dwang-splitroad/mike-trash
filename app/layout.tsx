@@ -5,6 +5,8 @@ import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { Suspense } from "react"
+import { JsonLd } from "@/components/json-ld"
+import { siteSchema } from "@/lib/structured-data"
 
 export const metadata: Metadata = {
   title: "Mike's Trash Service - Your Trusted Neighborhood Waste Management",
@@ -25,6 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <JsonLd data={siteSchema} />
+      </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <Suspense>
           {children}

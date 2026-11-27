@@ -1,4 +1,6 @@
 import { Navigation } from "@/components/navigation"
+import { JsonLd } from "@/components/json-ld"
+import { bulkPickupSchema } from "@/lib/structured-data"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { CheckCircle, XCircle, MessageSquare, CalendarDays } from "lucide-react"
@@ -7,6 +9,7 @@ import Image from "next/image"
 export default function BulkPickupPage() {
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={bulkPickupSchema} />
       <Navigation />
 
       {/* Page Title */}

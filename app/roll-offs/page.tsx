@@ -1,4 +1,6 @@
 import { Navigation } from "@/components/navigation"
+import { JsonLd } from "@/components/json-ld"
+import { rollOffsSchema } from "@/lib/structured-data"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { AlertCircle } from "lucide-react"
@@ -7,6 +9,7 @@ import Image from "next/image"
 export default function RollOffsPage() {
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={rollOffsSchema} />
       <Navigation />
 
       {/* Page Title */}

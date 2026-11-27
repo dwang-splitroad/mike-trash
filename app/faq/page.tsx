@@ -3,6 +3,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { HelpCircle, Phone, Mail, Clock, Calendar } from "lucide-react"
 import Link from "next/link"
+import { JsonLd } from "@/components/json-ld"
+import { faqSchema } from "@/lib/structured-data"
 
 export default function FAQPage() {
   const faqCategories = [
@@ -82,7 +84,7 @@ export default function FAQPage() {
         {
           question: "What happens if there is bad weather?",
           answer:
-            "We try our best to pick up everyone one their scheduled route days. If there is a travel ban in effect, Mike's Trash will not be able to service certain areas when unsafe or dangerous road conditions occur due to bad weather. Visit (and like) https://www.facebook.com/Mikes-Trash-LLC-102106594774291/ for up-to-date information.",
+            "We try our best to pick up everyone on their scheduled route days. If there is a travel ban in effect, Mike's Trash will not be able to service certain areas when unsafe or dangerous road conditions occur due to bad weather. Visit (and like) https://www.facebook.com/Mikes-Trash-LLC-102106594774291/ for up-to-date information.",
         },
       ],
     },
@@ -125,6 +127,7 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={faqSchema(faqCategories.flatMap((category) => category.questions))} />
       <Navigation />
 
       {/* Hero Section */}
@@ -216,7 +219,7 @@ export default function FAQPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription className="text-center mb-4">
-                  View our complete holiday calendar and makeup days for 2025
+                  View our complete holiday calendar and makeup days for 2026
                 </CardDescription>
                 <div className="text-center">
                   <Link

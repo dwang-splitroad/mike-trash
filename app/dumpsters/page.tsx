@@ -1,4 +1,6 @@
 import { Navigation } from "@/components/navigation"
+import { JsonLd } from "@/components/json-ld"
+import { dumpstersSchema } from "@/lib/structured-data"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { CheckCircle, Clock, Wrench, Shield, AlertCircle } from "lucide-react"
@@ -7,6 +9,7 @@ import Image from "next/image"
 export default function DumpstersPage() {
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={dumpstersSchema} />
       <Navigation />
 
       {/* Page Title */}
