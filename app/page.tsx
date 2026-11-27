@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Truck, Container, Sofa, Package, Users, Leaf, Clock, Star, Quote } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { CurrentYear } from "@/components/current-year"
 
 export default function HomePage() {
   return (
@@ -334,7 +335,7 @@ export default function HomePage() {
 
           <div className="border-t border-border mt-8 pt-8 text-center text-muted-foreground">
             <p>
-              &copy; 2025 Mike's Trash Service. All rights reserved. Proudly serving our neighbors in Fulton County and
+              &copy; <CurrentYear buildYear={new Date().getFullYear()} /> Mike's Trash Service. All rights reserved. Proudly serving our neighbors in Fulton County and
               Rochester.
             </p>
           </div>
